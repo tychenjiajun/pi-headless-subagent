@@ -52,7 +52,7 @@
   "devDependencies": {
     "@earendil-works/pi-coding-agent": "^1.6.0",
     "typebox": "^1.4.7",
-    "knip": "^6.47.0",
+    "knip": "^6.49.0",
     "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@12.5.1"
