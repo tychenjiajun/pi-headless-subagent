@@ -118,12 +118,12 @@ const getExtensionContext = (): ExtensionContext => {
   return extensionContext;
 };
 
-const truncate = (text: string | undefined, max = 80): string => {
+export const truncate = (text: string | undefined, max = 80): string => {
   const value = (text || '').replace(/\s+/g, ' ').trim();
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 };
 
-const safeFileFragment = (value: string | undefined): string => {
+export const safeFileFragment = (value: string | undefined): string => {
   const normalized = (value || '')
     .toLowerCase()
     .replace(/[^a-z0-9._-]+/g, '-')
@@ -176,7 +176,7 @@ const isHandleActive = (handle: SubagentHandle): boolean =>
 const isHandleAlive = (handle: SubagentHandle): boolean =>
   handle.state === 'idle' || isHandleActive(handle);
 
-const extractText = (content: unknown): string => {
+export const extractText = (content: unknown): string => {
   if (typeof content === 'string') return content;
   if (!Array.isArray(content)) return '';
   return content
@@ -198,7 +198,7 @@ const extractText = (content: unknown): string => {
  * Matches overloaded, rate limit, server errors (5xx), network/connection issues,
  * but excludes context overflow (handled by compaction instead).
  */
-const isRetryableError = (errorMessage: string | undefined): boolean => {
+export const isRetryableError = (errorMessage: string | undefined): boolean => {
   if (!errorMessage) return false;
   // Context overflow is NOT retryable (handled by compaction)
   if (/context.?overflow|context.?exceeded|too many tokens|context window/i.test(errorMessage))
@@ -230,7 +230,7 @@ const getSubagentDepth = (): number =>
 
 const isNestedSubagent = (): boolean => getSubagentDepth() > 0;
 
-const serializeHandle = (handle: SubagentHandle): SerializableHandle => ({
+export const serializeHandle = (handle: SubagentHandle): SerializableHandle => ({
   id: handle.id,
   agent: handle.agent.name,
   source: handle.agent.source,

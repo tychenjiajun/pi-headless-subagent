@@ -199,6 +199,15 @@ N. subagent_kill({ id: "abc" })
 - **Retry behavior (v1.2+)** — transient errors (rate limits, 5xx, network issues) trigger Pi's auto-retry instead of immediately failing. See [CONTEXT.md](CONTEXT.md).
 - **Retry behavior (v1.2.0+)** — transient errors (rate limits, 5xx responses, network issues, timeouts) trigger Pi's auto-retry instead of immediately failing. The subagent stays in `running` state while retries proceed. Context overflow errors are NOT retried (handled by compaction).
 
+## Development
+
+```bash
+pnpm install   # install dependencies
+npm test        # vitest smoke tests (retry classification, pure helpers)
+npm run typecheck
+npx knip        # unused-code check
+```
+
 ## FAQ
 
 ### What does pi-headless-subagent do?
